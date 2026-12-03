@@ -19,7 +19,7 @@ const PORT = process.env.PORT || 3000;
 
 app.use(cors());
 app.use(bodyParser.json()); //app.use
-app.use("/", v1WorkoutRouter);
+app.use("/api/v1/workouts", v1WorkoutRouter);
 
 const options = {
     definition: {
