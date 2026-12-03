@@ -36,7 +36,7 @@ const options = {
 };
 
 const spec = swaggerJsdoc(options);
-app.use("/", swaggerUi.serve, swaggerUi.setup(spec));
+app.use("/api-docs", swaggerUi.serve, swaggerUi.setup(spec));
 
 
 
