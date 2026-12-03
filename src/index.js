@@ -3,6 +3,8 @@ const swaggerJsdoc = require("swagger-jsdoc");
 const swaggerUi = require("swagger-ui-express");
 const cors = require("cors");
 
+const path = require("path");
+
 
 const v1WorkoutRouter = require("./v1/routes/workoutRoutes.js"); //NEW //como el archivo de routes de v1 es un index.js no hace falta ponerlo, lo pilla automaticamente
 const bodyParser = require("body-parser");
@@ -27,7 +29,10 @@ const options = {
             version: "1.0.0",
         },
     },
-    apis: ["./src/v1/routes/workoutRoutes.js"],
+    apis: [
+    path.join(__dirname, "v1/routes/workoutRoutes.js"),
+    path.join(__dirname, "database/Workout.js"),
+  ],
 };
 
 const spec = swaggerJsdoc(options);
