@@ -5,10 +5,14 @@ const workoutController = require("../../controllers/workoutController.js")
 const router = express.Router();
 const cache = apicache.middleware;
 
+
+
 /**
  * @openapi
  * /api/v1/workouts:
  *   get:
+ *    tags:
+ *      - Workouts
  *     summary: Obtener todos los entrenamientos
  *     responses:
  *       200:
@@ -68,6 +72,8 @@ router.get("/", cache("1 minutes"), workoutController.getAllWorkouts);
  * @openapi
  * /api/v1/workouts/{workoutId}:
  *   get:
+ *     tags:
+ *       - Workouts
  *     summary: Obtener un entrenamiento por ID
  *     parameters:
  *       - name: workoutId
@@ -148,6 +154,8 @@ router.get("/:workoutId", workoutController.getOneWorkout);
  * @openapi
  * /api/v1/workouts:
  *   post:
+ *     tags:
+ *       - Workouts
  *     summary: Crear un nuevo entrenamiento
  *     requestBody:
  *       required: true
@@ -271,6 +279,8 @@ router.post("/", workoutController.createNewWorkout);
  * @openapi
  * /api/v1/workouts/{workoutId}:
  *   patch:
+ *     tags:
+ *       - Workouts
  *     summary: Actualizar un workout por ID
  *     parameters:
  *       - in: path
@@ -317,6 +327,8 @@ router.patch("/:workoutId", workoutController.updateOneWorkout);
  * @openapi
  * /api/v1/workouts/{workoutId}:
  *   delete:
+ *     tags:
+ *      - Workouts
  *     summary: Eliminar un workout por ID
  *     parameters:
  *       - in: path

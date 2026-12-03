@@ -2,41 +2,70 @@ const DB = require("./db.json")
 
 /**
  * @openapi
- * components:
- *   schemas:
- *     Workout:
- *       type: object
- *       properties:
- *         id:
+ * /api/v1/workouts:
+ *   get:
+ *     tags:
+ *       - Workouts
+ *     summary: Obtener todos los workouts con filtros opcionales
+ *     parameters:
+ *       - in: query
+ *         name: mode
+ *         schema:
  *           type: string
- *           example: "61dbae02-c147-4e28-863c-db7bd402b2d6"
- *         name:
+ *         required: false
+ *         description: Filtra por modo de entrenamiento (coincidencia parcial, sensible a minúsculas en el filtro actual)
+ *         example: for time
+ *       - in: query
+ *         name: equipment
+ *         schema:
  *           type: string
- *           example: "Tommy V"
- *         mode:
+ *         required: false
+ *         description: Filtra si el workout incluye el equipamiento indicado
+ *         example: barbell
+ *       - in: query
+ *         name: limit
+ *         schema:
+ *           type: integer
+ *           minimum: 1
+ *         required: false
+ *         description: Número máximo de resultados a devolver
+ *         example: 5
+ *       - in: query
+ *         name: exercises
+ *         schema:
  *           type: string
- *           example: "For Time"
- *         equipment:
- *           type: array
- *           items:
- *             type: string
- *           example: ["barbell", "rope"]
- *         exercises:
- *           type: array
- *           items:
- *             type: string
- *           example: ["21 thrusters", "12 rope climbs, 15 ft", "15 thrusters", "9 rope climbs, 15 ft", "9 thrusters", "6 rope climbs, 15 ft"]
- *         createdAt:
- *           type: string
- *           example: "4/20/2022, 2:21:56 PM"
- *         updatedAt:
- *           type: string
- *           example: "4/20/2022, 2:21:56 PM"
- *         trainerTips:
- *           type: array
- *           items:
- *             type: string
- *           example: ["Split the 21 thrusters as needed", "Try to do the 9 and 6 thrusters unbroken", "RX Weights: 115lb/75lb"]
+ *         required: false
+ *         description: Filtra si alguno de los ejercicios contiene el texto indicado
+ *         example: thrusters
+ *     responses:
+ *       200:
+ *         description: OK
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 status:
+ *                   type: string
+ *                   example: OK
+ *                 data:
+ *                   type: array
+ *       500:
+ *         description: Error interno del servidor
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 status:
+ *                   type: string
+ *                   example: FAILED
+ *                 data:
+ *                   type: object
+ *                   properties:
+ *                     error:
+ *                       type: string
+ *                       example: "Mensaje de error"
  */
 const getAllWorkouts = (filterParams) => {
     try {
