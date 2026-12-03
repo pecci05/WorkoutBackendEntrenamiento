@@ -36,7 +36,7 @@ const options = {
 };
 
 const spec = swaggerJsdoc(options);
-app.use("/api-docs", swaggerUi.serve, swaggerUi.setup(spec));
+app.use("/api/v1/workouts/", swaggerUi.serve, swaggerUi.setup(spec));
 
 
 
