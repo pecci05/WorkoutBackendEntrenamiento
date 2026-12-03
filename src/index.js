@@ -19,7 +19,7 @@ const PORT = process.env.PORT || 3000;
 
 app.use(cors());
 app.use(bodyParser.json()); //app.use
-app.use("/api/v1/workouts", v1WorkoutRouter);
+app.use("/", v1WorkoutRouter);
 
 const options = {
     definition: {
@@ -36,7 +36,7 @@ const options = {
 };
 
 const spec = swaggerJsdoc(options);
-app.use("/api/v1/workouts/", swaggerUi.serve, swaggerUi.setup(spec));
+app.use("/", swaggerUi.serve, swaggerUi.setup(spec));
 
 
 
